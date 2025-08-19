@@ -1,69 +1,106 @@
-# File Browser
+# File Browser - Gemini Development Guide
+
+This document provides a guide for developers working on File Browser, with instructions on how to build, run, and contribute to the project.
 
 ## Project Overview
 
-File Browser is a web-based file manager that provides a file managing interface within a specified directory. It can be used to upload, delete, preview, and edit files. The project is written in Go with a Vue.js frontend.
+File Browser is a web-based file manager that allows users to manage files and folders on a server. It provides a web interface to upload, download, delete, preview, and edit files.
 
-The backend is a Go application, with the main package being `github.com/filebrowser/filebrowser/v2`. The entry point is `main.go`, which executes the `cmd.Execute()` function. The backend dependencies are listed in the `go.mod` file.
+The project consists of two main components:
 
-The frontend is a Vue.js application located in the `frontend` directory. The `package.json` file lists the frontend dependencies and scripts.
+*   **Backend:** A Go application that serves the web interface and handles all file operations. It uses the Cobra library for the command-line interface and the Storm toolkit (which uses BoltDB) for database storage.
+*   **Frontend:** A Vue.js application that provides the user interface. It is built using `pnpm` and Vite.
 
 ## Building and Running
 
-The project uses a `Makefile` to automate common tasks.
+The project uses a `Makefile` to automate common development tasks.
 
-### Build
+### Building the Project
 
-To build the project, run:
+To build the entire project (both frontend and backend), run the following command:
 
 ```bash
 make build
 ```
 
-This command will build both the frontend and the backend.
+This will first build the frontend application and then the backend Go binary.
 
-### Test
+### Running the Project
 
-To run the tests, use:
+To run the File Browser server, you can execute the compiled binary:
+
+```bash
+./filebrowser
+```
+
+By default, the server will be available at `http://localhost:8080`.
+
+### Running in Development Mode
+
+For frontend development, you can run the Vite development server:
+
+```bash
+cd frontend
+pnpm dev
+```
+
+This will start a hot-reloading development server for the Vue.js application.
+
+## Testing
+
+To run all tests (both frontend and backend), use the following command:
 
 ```bash
 make test
 ```
 
-This command will run tests for both the frontend and the backend.
+### Backend Tests
 
-### Lint
+To run only the backend tests, use:
 
-To lint the project, run:
+```bash
+make test-backend
+```
+
+### Frontend Tests
+
+To run only the frontend tests, use:
+
+```bash
+make test-frontend
+```
+
+## Linting
+
+To lint the entire project (both frontend and backend), run:
 
 ```bash
 make lint
 ```
 
-This command will lint both the frontend and the backend.
+### Backend Linting
 
-### Development Server
-
-To run the development server for the documentation website, use:
+To lint only the backend Go code, use:
 
 ```bash
-make site-serve
+make lint-backend
 ```
 
-This will serve the website at `http://localhost:8000`.
+### Frontend Linting
+
+To lint only the frontend TypeScript/Vue code, use:
+
+```bash
+make lint-frontend
+```
 
 ## Development Conventions
 
-The project uses `golangci-lint` for backend linting and `eslint` for frontend linting.
-
-To format the Go code, run:
-
-```bash
-make fmt
-```
-
-To lint commit messages, run:
-
-```bash
-make lint-commits
-```
+*   **Commits:** Commit messages should follow the Conventional Commits specification. A script is provided to help with this: `./scripts/commitlint.sh`
+*   **Code Formatting:**
+    *   Go code is formatted using `goimports`. You can format the code by running: `make fmt`
+    *   Frontend code is formatted using Prettier.
+*   **Dependencies:**
+    *   Backend dependencies are managed with Go modules.
+    *   Frontend dependencies are managed with `pnpm`.
+*   **Contributing:** Before contributing, please read the `CONTRIBUTING.md` file for guidelines.
