@@ -4,5 +4,12 @@
   "address": "",
   "log": "stdout",
   "database": "/database/filebrowser.db",
-  "root": "/srv"
+  "root": "/srv",
+  "authMethod": "ldap",
+  "ldap": {
+    "server": "ldap://ldap.example.com:389",
+    "baseDN": "ou=people,dc=example,dc=org",
+    "bindDN": "",
+    "bindPassword": ""
+  }
 }

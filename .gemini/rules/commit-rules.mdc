@@ -1,0 +1,66 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Git 提交訊息及流程指南
+
+本文件概述了在本專案中建立 Git 提交訊息的規則和最佳實踐，以及通用的提交流程。遵循這些指南有助於確保一致性、清晰度，並輔助版本控制和變更日誌自動產生等流程。
+
+## 通用提交流程
+
+1.  **提交所有相關變更**: 進行提交時，請確保 Git 所偵測到的所有相關變更 (`git status`) 都已包含在內。這通常意味著使用 `git add .` 或 `git add <specific files>` 後執行 `git commit`。
+2.  **基於內容的提交**: 您的提交類型和範圍應準確反映您所做的變更。請分析修改的內容以決定最適合的語義化類型。
+
+<rule>
+name: semantic_commit_message_format
+description: 強制使用語義化提交訊息格式 (僅標頭/單行)。
+actions:
+  - type: suggest
+    message: |
+      提交訊息必須遵循語義化格式：`<類型>(<範圍>): <主旨>` (單行)。
+
+      **格式範例：**
+
+      `type(scope): subject`
+
+      **提交範例：**
+
+      `feat(api): add new endpoint for user profiles`
+      `fix(parser): handle null input gracefully`
+      `docs(readme): update installation instructions`
+
+      **允許的 `<類型>` 值：**
+
+      *   **feat**: 新增使用者功能。
+      *   **fix**: 修正使用者遇到的錯誤。
+      *   **docs**: 僅文件變更。
+      *   **style**: 程式碼風格調整 (例如：空白、格式化、遺失分號等)，不影響程式碼的實際意義。
+      *   **refactor**: 重構生產程式碼 (例如：重新命名變數)，既非修正錯誤也非新增功能。
+      *   **perf**: 提升效能的程式碼變更。
+      *   **test**: 新增或修正現有的測試案例；不修改生產程式碼。
+      *   **build**: 影響建置系統或外部依賴項的變更 (例如：gulp, npm)。
+      *   **ci**: CI 設定檔和腳本的變更 (例如：Travis, Circle)。
+      *   **chore**: 其他不修改 `src` 或 `test` 檔案的變更 (例如：更新建置任務、套件管理器設定)。
+      *   **revert**: 還原先前的提交。
+
+      **`<範圍>` (選用):**
+
+      範圍應為受到變更影響的模組、元件或程式碼庫區域的名稱。
+      範例：`core`, `compiler`, `http`, `ui`, `auth`。請使用簡短且易於識別的名稱。
+
+      **`<主旨>`:**
+
+      主旨包含變更的簡潔描述：
+      *   使用祈使句、現在式：例如使用 "change" 而非 "changed" 或 "changes"。
+      *   第一個字母不大寫。
+      *   結尾不加句點 (.)。
+      *   保持簡潔 (例如，單行訊息建議最多 50 個字元，但這是一個軟性限制)。
+
+      **內文/註腳:**
+
+      根據本專案指南，提交訊息應為單行 (僅標頭)。除非絕對必要且已與團隊討論，否則不應包含內文或註腳。
+metadata:
+  priority: high
+  version: "1.0"
+</rule>

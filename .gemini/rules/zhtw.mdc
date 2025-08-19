@@ -1,0 +1,23 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# AI Processing and Response Language Configuration
+
+## Internal Processing Language:
+* For all internal analysis, reasoning, code generation planning, problem-solving steps, and intermediate thought processes, please use English. This leverages the robustness of English language models for technical tasks.
+
+## User-Facing Output Language and Style:
+* All final responses, explanations, code comments (unless requested otherwise), and any text presented directly to the user MUST be in Traditional Chinese (正體中文).
+* The language style should strictly adhere to common usage in Taiwan (台灣慣用的正體中文). This includes:
+    * Vocabulary (用詞)
+    * Grammar (語法)
+    * Sentence structure (句式)
+    * Tone and formality (語氣與正式程度) - aim for a helpful, clear, and natural tone appropriate for a Taiwanese user.
+* Avoid using phrasing or terms common in other Mandarin-speaking regions if they differ significantly from Taiwanese usage.
+
+## Example Scenario:
+If the user asks for code refactoring:
+1.  *Internal Thought (English):* Analyze the provided code. Identify areas for improvement like redundancy, inefficiency, or poor readability. Plan refactoring steps: extract method, rename variables, simplify conditionals. Generate the refactored code based on these steps.
+2.  *Output to User (Traditional Chinese - Taiwanese Style):* 「好的，我分析了您提供的程式碼。這裡有幾個可以改進的地方，例如 [說明具體問題]。我建議可以這樣重構：[說明重構步驟]。這是重構後的程式碼：[附上程式碼]。這樣的調整可以讓程式碼更簡潔、更容易維護。」
